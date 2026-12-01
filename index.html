@@ -267,14 +267,23 @@
 
   <script>
     // 1. Baca nama tamu dari URL (?to=Nama+Tamu)
-    const params = new URLSearchParams(window.location.search);
-    const to = params.get("to");
-    if (to && to.trim()) {
-      const cleanName = to.trim();
-      document.getElementById("guest-name").textContent = cleanName;
-      const inputNama = document.getElementById("input-nama");
-      if (inputNama) inputNama.value = cleanName;
-    }
+const params = new URLSearchParams(window.location.search);
+let to = params.get("to");
+if (to) {
+  if (to.includes("](")) {
+    to = to.split("](")[0];
+  }
+  if (to.includes("(http")) {
+    to = to.split("(http")[0];
+  }
+  const cleanName = to.replace(/^\[+|\]+|\)+$/g, "").trim();
+  if (cleanName) {
+    const guestEl = document.getElementById("guest-name");
+    if (guestEl) guestEl.textContent = cleanName;
+    const inputNama = document.getElementById("input-nama");
+    if (inputNama) inputNama.value = cleanName;
+  }
+}
 
     // 2. Fungsi Buka Undangan
     function bukaUndangan() {
