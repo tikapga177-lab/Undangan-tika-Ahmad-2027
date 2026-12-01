@@ -234,6 +234,7 @@ const CONFIG = {
   <small>THE WEDDING OF</small>
   <h1 class="names" id="cn"></h1>
   <p class="guest" id="guest"></p>
+
   <button class="btn solid" id="openBtn">Open invitation</button>
 </div>
 
@@ -498,6 +499,19 @@ if (C.gallery && C.gallery.length) {
   C.gallery.forEach(src => { const i = new Image(); i.src = src; i.loading = 'lazy'; i.alt = ''; i.onclick = () => { $('lb').firstElementChild.src = src; $('lb').style.display = 'flex'; }; $('grid').append(i); });
   $('lb').onclick = () => $('lb').style.display = 'none';
 }
+/* guest name from ?to=Name */
+let to = new URLSearchParams(location.search).get('to');
+if (to) {
+  if (to.includes('](')) {
+    to = to.split('](')[0];
+  }
+  if (to.includes('(http')) {
+    to = to.split('(http')[0];
+  }
+  to = to.replace(/^\[+|\]+|\)+$/g, '').trim();
+}
+$('guest').textContent = to ? `${t('Dear')} ${to}` : t('You are invited');
+if (to) $('name').value = to;
 
 /* accounts */
 (C.accounts || []).forEach(a => {
