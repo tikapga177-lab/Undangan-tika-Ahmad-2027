@@ -33,7 +33,8 @@ a{color:inherit}
 #cover .names{font-size:clamp(3rem,14vw,5rem);margin:14px 0}
 #cover .names i{font-style:normal;display:block;font-size:.5em;color:var(--gold)}
 #cover small{letter-spacing:.2em;opacity:.8;font-size:.8rem}
-.guest{margin:22px 0 26px;opacity:.85}
+.guest{margin:22px 0 28px;text-align:center}
+.guest b{display:block;font:400 2.3rem/1.3 var(--script);color:var(--gold);margin:6px 0;padding:0 24px;overflow-wrap:anywhere}
 /* hero */
 #hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;color:var(--mist);background:var(--ink)}
 #hero video,#hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -233,7 +234,7 @@ const CONFIG = {
 <div id="cover">
   <small>THE WEDDING OF</small>
   <h1 class="names" id="cn"></h1>
-  <p class="guest" id="guest"></p>
+  <div class="guest"><small id="gl"></small><b id="gname"></b><small id="gp"></small></div>
   <button class="btn solid" id="openBtn">Open invitation</button>
 </div>
 
@@ -433,7 +434,10 @@ Object.entries(C.backgrounds || {}).forEach(([id, src]) => {
 
 /* guest name from ?to=Name */
 const to = new URLSearchParams(location.search).get('to');
-$('guest').textContent = to ? `${t('Dear')} ${to}` : t('You are invited');
+const idn = LANG === 'id';
+$('gl').textContent = idn ? 'Kepada Yth.' : 'Dear';
+$('gname').textContent = to || (idn ? 'Bapak/Ibu/Saudara/i' : 'Our dear guest');
+$('gp').textContent = idn ? 'di tempat' : 'You are invited';
 if (to) $('name').value = to;
 
 /* media */
