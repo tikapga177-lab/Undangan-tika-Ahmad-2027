@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generator Link Tamu</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:560px;margin:0 auto;padding:20px;color:#12241E;background:#EEF1EC}
+h1{font-size:1.5rem}label{display:block;margin:14px 0 4px;font-size:.9rem}
+input,textarea{width:100%;padding:12px;font:inherit;border:1px solid #cfd6cf;border-radius:10px}
+.row{background:#fff;border-radius:12px;padding:12px;margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row b{flex:1 1 100%}.row small{flex:1 1 100%;word-break:break-all;opacity:.6}
+button,a.b{padding:8px 16px;border:1px solid #B79A5B;background:#12241E;color:#EEF1EC;border-radius:999px;font:inherit;font-size:.85rem;text-decoration:none;cursor:pointer}
+</style></head><body>
+<h1>Generator link tamu</h1>
+<label for="u">Link undangan (GitHub Pages)</label>
+<input id="u" value="https://tikapga177-lab.github.io/Undangan-tika-Ahmad-2027/" placeholder="https://username.github.io/repo/">
+<label for="n">Nama tamu (satu per baris)</label>
+<textarea id="n" rows="6" placeholder="Budi Santoso&#10;Ade Fitriyani"></textarea>
+<label for="m">Pesan WhatsApp</label>
+<textarea id="m" rows="18">Assalamu'alaikum Warahmatullahi Wabarakatuh 🤍
+
+Kepada Yth.
+*{nama}*
+
+Ada satu kabar yang membuat hati kami tak berhenti tersenyum, dan kami ingin Anda menjadi salah satu orang pertama yang mengetahuinya... 🌹
+
+Dahulu, dua hati berjalan di jalannya masing-masing, tanpa tahu bahwa takdir sedang menyiapkan pertemuan yang paling indah. Lalu Allah mempertemukan kami, bukan dengan cara yang direncanakan, tetapi dengan cara yang paling tepat.
+
+Dari sebuah sapa, tumbuh cerita. Dari cerita, tumbuh rasa. Dari rasa, tumbuh janji untuk saling menggenggam, dalam suka maupun duka, hari ini, esok, dan selamanya. ✨
+
+Kini, dengan restu orang tua dan ridho-Nya, kami siap melangkah ke jenjang yang kami impikan: pernikahan. 💍
+
+Hari bahagia itu akan menjadi kenangan seumur hidup, dan rasanya takkan lengkap tanpa kehadiran serta doa tulus dari Anda, orang yang kami sayangi. 🤲
+
+Kapan dan di mana kisah kami akan disatukan? Semuanya telah kami simpan khusus untuk Anda di sini:
+👉 {link}
+
+Ketuk, buka, dan rasakan kisah cinta kami. Kami menanti Anda dengan sepenuh hati. 🤍
+
+Wassalamu'alaikum Warahmatullahi Wabarakatuh
+
+Dengan cinta dan syukur,
+*Ahmad Junaidi & Juniar Sartika*
+beserta keluarga besar 🌷</textarea>
+<div id="out"></div>
+<script>
+const $=id=>document.getElementById(id);
+function build(){
+  const out=$('out');out.textContent='';
+  const base=$('u').value.trim().replace(/\?.*$/,'');
+  if(!base)return;
+  $('n').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(name=>{
+    const link=base+'?to='+encodeURIComponent(name);
+    const text=$('m').value.replaceAll('{nama}',name).replaceAll('{link}',link);
+    const d=document.createElement('div');d.className='row';
+    const b=document.createElement('b');b.textContent=name;
+    const s=document.createElement('small');s.textContent=link;
+    const c=document.createElement('button');c.textContent='Salin link';
+    c.onclick=()=>{navigator.clipboard.writeText(link);c.textContent='Tersalin';setTimeout(()=>c.textContent='Salin link',1500)};
+    const w=document.createElement('a');w.className='b';w.textContent='Kirim WhatsApp';w.target='_blank';w.rel='noopener';
+    w.href='https://wa.me/?text='+encodeURIComponent(text);
+    d.append(b,s,c,w);out.append(d);
+  });
+}
+['u','n','m'].forEach(i=>$(i).oninput=build);
+</script></body></html>
