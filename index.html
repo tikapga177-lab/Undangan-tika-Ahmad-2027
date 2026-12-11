@@ -88,6 +88,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-col
 /* music */
 #music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--ink);color:var(--gold);font-size:1.2rem;cursor:pointer;display:none}
 #music.on{animation:spin 6s linear infinite}
+#auto{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--ink);color:var(--gold);font-size:1.1rem;cursor:pointer;display:none}
+#auto.on{background:var(--gold);color:var(--ink)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .arab{font:400 1.7rem/2.2 Amiri,'Traditional Arabic',serif;margin-bottom:8px}
 .qt{font:italic 400 1.2rem/1.7 'Cormorant Garamond',serif;opacity:.92}
@@ -239,6 +241,7 @@ const CONFIG = {
 </div>
 
 <button id="music" aria-label="Toggle music">♪</button>
+<button id="auto" aria-label="Auto scroll">⇣</button>
 
 <header id="hero">
   <video id="hv" muted loop playsinline preload="metadata"></video>
@@ -489,8 +492,26 @@ mb.onclick = () => setMusic(aud.paused);
 $('openBtn').onclick = () => {
   $('cover').classList.add('open'); document.body.classList.remove('locked');
   setMusic(true); $('hv').play().catch(() => {});
-  setTimeout(() => $('cover').style.display = 'none', 1100);
+  setTimeout(() => { $('cover').style.display = 'none'; ab.style.display = 'block'; setTimeout(() => setAuto(true), 1500); }, 1100);
 };
+
+/* auto scroll */
+const ab = $('auto'); let autoOn = false, acc = 0, last = 0;
+const AUTO_SPEED = 45; // piksel per detik; besarkan agar lebih cepat
+function stepAuto(t) {
+  if (!autoOn) return;
+  if (last) { acc += AUTO_SPEED * (t - last) / 1000; const px = Math.floor(acc); if (px) { window.scrollBy(0, px); acc -= px; } }
+  last = t;
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) { setAuto(false); return; }
+  requestAnimationFrame(stepAuto);
+}
+function setAuto(on) {
+  autoOn = on; acc = 0; last = 0; ab.classList.toggle('on', on);
+  document.documentElement.style.scrollBehavior = on ? 'auto' : '';
+  if (on) requestAnimationFrame(stepAuto);
+}
+ab.onclick = () => setAuto(!autoOn);
+['touchstart', 'wheel', 'mousedown', 'keydown'].forEach(ev => window.addEventListener(ev, e => { if (autoOn && e.target !== ab) setAuto(false); }, { passive: true }));
 
 /* reveal */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
