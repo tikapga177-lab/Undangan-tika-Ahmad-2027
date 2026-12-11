@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding Invitation</title>
+<meta name="theme-color" content="#12241E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Great+Vibes&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{--script:'Great Vibes','Cormorant Garamond',cursive;--ink:#12241E;--ink2:#1C352C;--mist:#EEF1EC;--gold:#B79A5B;--rose:#C9A9A6;--line:rgba(183,154,91,.45)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:300 16px/1.7 Jost,system-ui,sans-serif;background:var(--mist);color:var(--ink);-webkit-text-size-adjust:100%}
+body.locked{overflow:hidden}
+h1,h2,h3{overflow-wrap:anywhere;font-family:var(--script);font-weight:400;font-style:normal;line-height:1.25}
+section{padding:84px 24px;text-align:center}
+.wrap{max-width:520px;margin:0 auto}
+.dark{background:var(--ink);color:var(--mist)}
+h2{font-size:3rem;margin-bottom:12px}
+.sub{font:italic 400 1.25rem/1.7 'Cormorant Garamond',serif;opacity:.85;margin-bottom:28px}
+.rule{width:56px;height:1px;background:var(--gold);margin:20px auto}
+a{color:inherit}
+.btn{display:inline-block;padding:14px 34px;border:1px solid var(--gold);background:transparent;color:inherit;font:400 .95rem Jost;letter-spacing:.06em;cursor:pointer;text-decoration:none;border-radius:999px;transition:background .25s,color .25s}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:var(--ink);outline:none}
+.btn.solid{background:var(--gold);color:var(--ink)}
+/* cover */
+#cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--mist);background:var(--ink) center/cover;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+#cover::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,36,30,.55),rgba(18,36,30,.85))}
+#cover>*{position:relative}
+#cover.open{transform:translateY(-100%)}
+#cover .names{font-size:clamp(3rem,14vw,5rem);margin:14px 0}
+#cover .names i{font-style:normal;display:block;font-size:.5em;color:var(--gold)}
+#cover small{letter-spacing:.2em;opacity:.8;font-size:.8rem}
+.guest{margin:22px 0 28px;text-align:center}
+.guest b{display:block;font:400 2.3rem/1.3 var(--script);color:var(--gold);margin:6px 0;padding:0 24px;overflow-wrap:anywhere}
+/* hero */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;color:var(--mist);background:var(--ink)}
+#hero video,#hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,36,30,.45),rgba(18,36,30,.8))}
+#hero>div{position:relative;z-index:1;padding:0 24px}
+#hero h1{font-size:clamp(3rem,14vw,5.2rem)}
+#hero h1 em{font-style:normal;color:var(--gold);font-size:.6em;display:block}
+/* couple */
+.person{margin:30px 0}
+.person h3{font-size:2.7rem}
+.person p{opacity:.8;white-space:pre-line}
+.amp{font-family:var(--script);font-size:3.2rem;line-height:1.2;color:var(--gold)}
+/* countdown */
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;margin:0 auto}
+#count div{border:1px solid var(--line);border-radius:14px;padding:16px 4px}
+#count b{display:block;font:400 2.2rem/1 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums}
+#count span{font-size:.75rem;opacity:.7}
+/* event */
+.date-link{display:block;text-decoration:none;margin:10px auto 6px}
+.date-link .d{font:italic 400 2.2rem 'Cormorant Garamond',serif}
+.date-link .t{color:var(--gold)}
+.date-link{margin:0 auto 22px}
+.date-link .d,.date-link .t{display:block}
+.date-link .en{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;opacity:.7}
+.hint{font-size:.85rem;opacity:.65}
+.addr{display:inline-block;margin:10px 0 24px;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;font-size:1.1rem}
+.map{width:100%;aspect-ratio:4/3;border:0;border-radius:18px;margin-bottom:24px;filter:grayscale(.3)}
+/* form */
+form{text-align:left;display:grid;gap:16px;margin-top:8px}
+label{font-size:.9rem;opacity:.85;display:block;margin-bottom:6px}
+input,textarea,select{width:100%;padding:13px 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #cfd6cf;border-radius:12px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:13px 8px;border:1px solid #cfd6cf;border-radius:12px;background:#fff;cursor:pointer;transition:all .2s}
+.seg input:checked+span{background:var(--ink);color:var(--mist);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:2px solid var(--gold)}
+.seg label{margin:0;position:relative}
+#msg{min-height:1.4em;text-align:center;font-size:.95rem}
+/* wishes */
+#wishes{display:grid;gap:14px;margin-top:28px;max-height:520px;overflow:auto;text-align:left;padding-right:4px}
+.wish{background:var(--ink);color:var(--mist);padding:18px 20px;border-radius:16px;border-left:3px solid var(--gold)}
+.wish b{font:600 1.15rem 'Cormorant Garamond',serif;display:block}
+.wish p{opacity:.88;font-style:italic;margin-top:4px;word-wrap:break-word}
+.wish small{opacity:.5;font-size:.75rem}
+/* gift */
+.gift{border:1px solid var(--line);border-radius:18px;padding:28px 22px;margin-top:16px}
+.gift h3{font-size:1.9rem;color:var(--gold);margin-bottom:4px}
+.acct{font:400 1.5rem 'Cormorant Garamond',serif;letter-spacing:.08em}
+.gift button{margin-top:12px;font-size:.85rem;padding:8px 20px}
+/* music */
+#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--ink);color:var(--gold);font-size:1.2rem;cursor:pointer;display:none}
+#music.on{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arab{font:400 1.7rem/2.2 Amiri,'Traditional Arabic',serif;margin-bottom:8px}
+.qt{font:italic 400 1.2rem/1.7 'Cormorant Garamond',serif;opacity:.92}
+#quote small,#doa small{display:block;color:var(--gold);margin-top:6px;font-size:.8rem}
+#sb p{font:400 1.2rem/1.85 'Cormorant Garamond',serif;margin-bottom:14px;opacity:.9}
+#doa{margin:22px 0 26px}
+section[data-bg]{background-image:linear-gradient(var(--ov),var(--ov)),var(--bg);background-size:cover;background-position:center}
+section[data-bg]{--ov:rgba(238,241,236,.85)}
+section.dark[data-bg]{--ov:rgba(18,36,30,.8)}
+.alt{background:#E3E8E1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;cursor:zoom-in}
+.grid img:nth-child(3n+1){grid-column:span 2;aspect-ratio:4/3}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(18,36,30,.94);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.qris img{display:block;width:100%;max-width:300px;margin:14px auto 6px;border-radius:6px;background:#fff;padding:6px}
+.qris .btn{margin-top:8px}
+</style>
+</head>
+<body class="locked">
+
+<script>
+/* =====================================================================
+   PANDUAN PENGISIAN  (hanya bagian ini yang perlu kamu edit)
+   - Ganti teks di dalam tanda kutip "...". Jangan hapus tanda kutip, koma, atau titik koma.
+   - Kalau ada tanda kutip dua (") di dalam teks, tulis \" atau pakai tanda kutip satu (').
+   ===================================================================== */
+const CONFIG = {
+
+  /* ---------- 1. MEMPELAI ---------- */
+  // Nama panggilan/lengkap yang tampil besar di cover. Contoh: "Rizky" dan "Aulia"
+  groom: "Ahmad Junaidi",                  // Nama mempelai pria
+  bride: "Juniar Sartika",                  // Nama mempelai wanita
+
+  /* ---------- 2. ORANG TUA ---------- */
+  // Tampil sebagai "Putra dari Bapak ... & Ibu ..." dan "Putri dari ... & ..."
+  // Contoh: "Bapak Ahmad Santoso"
+  groomFather: "Bapak Sarmidi",            // Ayah mempelai pria
+  groomMother: "Ibu Surnah",            // Ibu mempelai pria
+  brideFather: "Bapak Mulyadi",            // Ayah mempelai wanita
+  brideMother: "Ibu Lismi Hartati",
+  groomOrder: "Putra ke-3 dari pasangan",   // Urutan anak mempelai pria
+  brideOrder: "Putri ke-2 dari pasangan",   // Urutan anak mempelai wanita            // Ibu mempelai wanita
+
+  /* ---------- 3. LOKASI ACARA ---------- */
+  venueName: "Desa Muara Timbuk",              // Nama gedung/tempat. Contoh: "Gedung Serbaguna Mawar"
+  // Alamat lengkap. Ini juga dipakai untuk Google Maps, jadi tulis selengkap mungkin
+  // (jalan, kelurahan, kota). Contoh: "Jl. Melati No. 10, Menteng, Jakarta Pusat"
+  venueAddress: "Desa Muara Timbuk, Kec. Muara Pinang, Kab. Empat Lawang, Sumatera Selatan",
+
+  /* ---------- 4. TANGGAL & JAM ---------- */
+  // Teks tanggal di halaman utama (cover & hero)
+  heroDate: "Sabtu & Minggu, 9 – 10 Januari 2027",
+  // Daftar acara. Acara PERTAMA dipakai untuk hitung mundur.
+  // PENTING: format "date" harus persis: "TAHUN-BULAN-TANGGAL" + "T" + "JAM:MENIT:00" + zona waktu
+  // Zona waktu: WIB = +07:00   WITA = +08:00   WIT = +09:00
+  // Contoh: 9 Januari 2027 jam 14.00 WIB -> "2027-01-09T14:00:00+07:00"
+  // durationHours = lama acara (jam), untuk jam selesai di Google Calendar.
+  // dateLabel & timeLabel hanya TEKS yang dilihat tamu (tulis manual, harus cocok dengan "date").
+  events: [
+    { name: "Akad Nikah", date: "2027-01-09T14:00:00+07:00", durationHours: 2,
+      dateLabel: "Sabtu, 9 Januari 2027", timeLabel: "14.00 WIB – selesai" },
+    { name: "Resepsi", date: "2027-01-10T08:00:00+07:00", durationHours: 5,
+      dateLabel: "Minggu, 10 Januari 2027", timeLabel: "08.00 – 13.00 WIB" }
+  ],
+
+  /* ---------- 5. HADIAH ---------- */
+  // Rekening / e-wallet. Boleh lebih dari satu, tinggal tambah baris { ... },
+  accounts: [
+    { bank: "DANA", number: "0895338907687", holder: "Ahmad Junaidi" },
+    { bank: "DANA", number: "085129581306",  holder: "Lismi Hartati" }
+  ],
+  giftAddress: "",            // Alamat pengiriman kado (nama penerima + alamat + no. HP)
+
+  /* ---------- 6. BAHASA ---------- */
+  lang: "id",                    // "id" = Bahasa Indonesia, "en" = English
+
+  /* ---------- 6b. KATA-KATA (boleh diganti, kosongkan "text" untuk menyembunyikan) ---------- */
+  verse: {
+    arab: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً",
+    text: "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antara kamu rasa kasih dan sayang.",
+    source: "QS. Ar-Rum: 21"
+  },
+  hadith: {
+    text: "Barangsiapa menikah, maka sungguh ia telah menyempurnakan separuh agamanya, maka bertakwalah kepada Allah pada separuh yang lain.",
+    source: "HR. Al-Baihaqi"
+  },
+  // Kisah pertemuan. Ganti dengan cerita kalian sendiri, satu paragraf per baris.
+  story: {
+    title: "Kisah Kami",
+    paragraphs: [
+      "Tidak ada yang kebetulan. Dua insan yang dahulu tidak saling mengenal, perlahan dipertemukan oleh takdir dengan cara yang paling indah.",
+      "Dari pertemuan sederhana tumbuh perkenalan. Dari perkenalan tumbuh rasa nyaman. Dari rasa nyaman tumbuh keyakinan untuk saling menjaga dan saling menguatkan.",
+      "Dengan restu orang tua dan ridha Allah SWT, kami memantapkan hati melangkah ke jenjang pernikahan, membangun rumah tangga yang sakinah, mawaddah, warahmah."
+    ]
+  },
+  // Doa untuk penutup
+  doa: {
+    arab: "بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+    text: "Semoga Allah memberkahimu, memberkahi atasmu, dan mengumpulkan kalian berdua dalam kebaikan.",
+    source: "HR. Abu Dawud & At-Tirmidzi"
+  },
+
+  /* ---------- 7. RSVP & UCAPAN (Google Sheets) ---------- */
+  // Isi setelah Apps Script di-deploy (lihat README, bagian 3).
+  // Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
+  // Kalau kosong, formulir RSVP belum bisa mengirim data.
+  scriptUrl: "",
+
+  /* ---------- 7b. RSVP LEWAT WHATSAPP (alternatif tanpa Google Sheets) ---------- */
+  // Dipakai kalau scriptUrl di atas KOSONG. Tamu menekan "Kirim lewat WhatsApp",
+  // lalu chat ke nomor ini terbuka dengan pesan yang sudah terisi.
+  // Format: kode negara tanpa + dan tanpa 0 di depan. Contoh 0812-3456-7890 -> "6281234567890"
+  whatsapp: "6282176265418",
+
+  /* ---------- 8. FOTO, VIDEO, MUSIK ---------- */
+  // Taruh file di folder "assets" lalu tulis nama filenya persis (huruf besar/kecil berpengaruh).
+  // Kosongkan ("") kalau tidak dipakai.
+  coverImage: "Assest/cover.jpg",   // Foto portrait untuk cover pembuka
+  heroVideo: "",     // Video pendek di halaman utama (maks ~4 MB)
+  heroPoster: "Assest/cover.jpg",   // Foto cadangan saat video belum dimuat
+  music: "Assest/music.mp3",        // Musik latar (maks ~3 MB)
+
+  // Foto galeri, boleh banyak. Contoh: ["assets/g1.jpg", "assets/g2.jpg", "assets/g3.jpg"]
+  // Kosong [] = bagian galeri disembunyikan.
+  gallery: ["Assest/g1.jpg","Assest/g2.jpg","Assest/g3.jpg","Assest/g4.jpg","Assest/g5.jpg","Assest/g6.jpg","Assest/g7.jpg","Assest/g8.jpg","Assest/g9.jpg","Assest/g10.jpg","Assest/g11.jpg","Assest/g12.jpg","Assest/g13.jpg"],
+
+  // Foto latar tiap bagian. Kosongkan ("") kalau mau polos. Foto bisa dipakai berulang.
+  // Kunci: quote (ayat), couple (mempelai), story (kisah), cdown (hitung mundur),
+  //        event (acara), rsvp, gift (hadiah), closing (penutup)
+  backgrounds: {
+    quote:   "Assest/g5.jpg",
+    couple:  "Assest/g2.jpg",
+    story:   "Assest/g1.jpg",
+    cdown:   "Assest/g8.jpg",
+    event:   "Assest/g6.jpg",
+    rsvp:    "Assest/g3.jpg",
+    gift:    "Assest/g7.jpg",
+    closing: "Assest/g4.jpg"
+  }
+};
+/* ===================== AKHIR BAGIAN YANG DIEDIT ===================== */
+</script>
+
+<div id="cover">
+  <small>THE WEDDING OF</small>
+  <h1 class="names" id="cn"></h1>
+  <div class="guest"><small id="gl"></small><b id="gname"></b><small id="gp"></small></div>
+  <button class="btn solid" id="openBtn">Open invitation</button>
+</div>
+
+<button id="music" aria-label="Toggle music">♪</button>
+
+<header id="hero">
+  <video id="hv" muted loop playsinline preload="metadata"></video>
+  <div class="bg" id="hbg"></div>
+  <div>
+    <p>We are getting married</p>
+    <h1 id="hn"></h1>
+    <div class="rule"></div>
+    <p id="hd"></p>
+  </div>
+</header>
+
+<section class="dark" id="quote" hidden>
+  <div class="wrap rv">
+    <p class="arab" id="qa" lang="ar" dir="rtl"></p>
+    <p class="qt" id="qt"></p><small id="qs"></small>
+    <div class="rule" id="qr"></div>
+    <p class="qt" id="ht"></p><small id="hs"></small>
+  </div>
+</section>
+
+<section id="couple">
+  <div class="wrap rv">
+    <h2>Bride &amp; Groom</h2>
+    <p class="sub">With joy, we invite you to celebrate our marriage.</p>
+    <div class="person"><h3 id="g1"></h3><p id="g1p"></p></div>
+    <div class="amp">&amp;</div>
+    <div class="person"><h3 id="b1"></h3><p id="b1p"></p></div>
+  </div>
+</section>
+
+<section class="alt" id="story" hidden>
+  <div class="wrap rv">
+    <h2 id="sh"></h2>
+    <div class="rule"></div>
+    <div id="sb"></div>
+  </div>
+</section>
+
+<section class="dark" id="cdown">
+  <div class="wrap rv">
+    <h2>Counting down</h2>
+    <p class="sub">Until we say “I do”</p>
+    <div id="count"><div><b id="cd">0</b><span>Days</span></div><div><b id="ch">0</b><span>Hours</span></div><div><b id="cm">0</b><span>Minutes</span></div><div><b id="cs">0</b><span>Seconds</span></div></div>
+  </div>
+</section>
+
+<section id="event">
+  <div class="wrap rv">
+    <h2>Save the date</h2>
+    <div id="events"></div>
+    <p class="hint">Tap the date to add it to Google Calendar</p>
+    <div class="rule"></div>
+    <h3 id="vn" style="font-size:2.5rem"></h3>
+    <a class="addr" id="addr" target="_blank" rel="noopener"></a>
+    <iframe class="map" id="map" loading="lazy" title="Venue map"></iframe>
+    <a class="btn" id="dir" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+</section>
+
+<section class="alt" id="gallery" hidden>
+  <div class="wrap rv">
+    <h2>Our moments</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<div id="lb"><img alt=""></div>
+
+<section class="dark" id="rsvp">
+  <div class="wrap rv">
+    <h2>RSVP</h2>
+    <p class="sub">Please let us know if you can join us.</p>
+    <form id="form">
+      <div><label for="name">Full name</label><input id="name" name="name" required autocomplete="name"></div>
+      <div class="seg">
+        <label><input type="radio" name="attendance" value="Attending" checked><span>Attending</span></label>
+        <label><input type="radio" name="attendance" value="Not Attending"><span>Not attending</span></label>
+      </div>
+      <div id="gwrap"><label for="guests">Number of guests</label>
+        <select id="guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <div><label for="message">Wishes for the couple</label><textarea id="message" name="message" rows="4" maxlength="500"></textarea></div>
+      <button class="btn solid" type="submit" id="send">Send RSVP</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="wishSec">
+  <div class="wrap rv">
+    <h2>Wedding wishes</h2>
+    <p class="sub">Kind words from our family and friends</p>
+    <div id="wishes"><p class="hint">No wishes yet. Be the first to send one.</p></div>
+  </div>
+</section>
+
+<section class="dark" id="gift">
+  <div class="wrap rv">
+    <h2>Wanna give us some gifts?</h2>
+    <p class="sub">Your presence is our greatest gift. If you wish to give more, here is how.</p>
+    <div id="accts"></div>
+    <div class="gift qris">
+      <h3>QRIS</h3>
+      <p>Bisa di-scan dari semua aplikasi m-banking &amp; e-wallet</p>
+      <img src="Assest/qris.jpg" alt="Kode QRIS a/n Juniar Sartika" loading="lazy">
+      <p class="hint">a/n Juniar Sartika</p>
+      <a class="btn" href="Assest/qris.jpg" download="QRIS-Juniar-Sartika.jpg">Simpan QRIS</a>
+      <p class="hint" style="margin-top:10px">Simpan gambar, lalu pilih “Upload dari galeri” di menu scan QRIS aplikasi bank atau e-wallet Anda.</p>
+    </div>
+    <div class="gift" id="gaBox">
+      <h3>Gift delivery address</h3>
+      <p id="ga"></p>
+    </div>
+  </div>
+</section>
+
+<section id="closing">
+  <div class="wrap rv">
+    <p class="sub">Thank you for being part of our story.</p>
+    <div id="doa" hidden>
+      <p class="arab" id="da" lang="ar" dir="rtl"></p>
+      <p class="qt" id="dt"></p><small id="ds"></small>
+    </div>
+    <h2 id="end" style="font-size:3.8rem"></h2>
+    <p id="fam" class="hint"></p>
+  </div>
+</section>
+
+<audio id="aud" loop preload="none"></audio>
+
+<script>
+const C = CONFIG, $ = id => document.getElementById(id);
+const LANG = C.lang || 'en';
+const D = {
+"THE WEDDING OF":"PERNIKAHAN","Open invitation":"Buka undangan","We are getting married":"Kami akan menikah",
+"Bride & Groom":"Mempelai","With joy, we invite you to celebrate our marriage.":"Dengan penuh sukacita, kami mengundang Anda untuk merayakan pernikahan kami.",
+"Counting down":"Menghitung hari","Until we say “I do”":"Menuju hari bahagia kami",
+"Days":"Hari","Hours":"Jam","Minutes":"Menit","Seconds":"Detik","Save the date":"Simpan tanggalnya",
+"Tap the date to add it to Google Calendar":"Ketuk tanggal untuk menyimpannya ke Google Calendar",
+"Open in Google Maps":"Buka di Google Maps","Our moments":"Momen kami",
+"Please let us know if you can join us.":"Mohon konfirmasi kehadiran Anda.","Full name":"Nama lengkap",
+"Attending":"Hadir","Not attending":"Tidak hadir","Number of guests":"Jumlah tamu",
+"Wishes for the couple":"Ucapan untuk kedua mempelai","Send RSVP":"Kirim RSVP","Wedding wishes":"Ucapan & doa",
+"Kind words from our family and friends":"Doa dan ucapan dari keluarga dan sahabat",
+"No wishes yet. Be the first to send one.":"Belum ada ucapan. Jadilah yang pertama.",
+"Wanna give us some gifts?":"Mau kasih kami hadiah?",
+"Your presence is our greatest gift. If you wish to give more, here is how.":"Kehadiran Anda adalah hadiah terbaik bagi kami. Jika ingin memberi lebih, berikut caranya.",
+"Copy account number":"Salin nomor rekening","Gift delivery address":"Alamat pengiriman hadiah",
+"Thank you for being part of our story.":"Terima kasih telah menjadi bagian dari kisah kami.",
+"Son of":"Putra dari","Daughter of":"Putri dari","Dear":"Yth.","You are invited":"Anda diundang",
+"Copied":"Tersalin","Press and hold the number to copy":"Tekan lama nomornya untuk menyalin",
+"Sending…":"Mengirim…","Thank you! Your RSVP has been received.":"Terima kasih! RSVP Anda sudah kami terima.",
+"RSVP is not connected yet. Add the Apps Script URL in index.html.":"RSVP belum terhubung. Isi URL Apps Script di index.html.",
+"Could not send. Check your connection and try again.":"Gagal mengirim. Periksa koneksi lalu coba lagi.",
+"Wedding of":"Pernikahan","Join us for the wedding of":"Hadiri pernikahan","We would love to celebrate with you!":"Kami ingin merayakannya bersama Anda!",
+"Wedding Invitation":"Undangan Pernikahan","a/n":"a/n"};
+const t = k => (LANG === 'id' && D[k]) || k;
+if (LANG === 'id') {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while (n = w.nextNode()) { const k = n.nodeValue.trim(); if (D[k]) n.nodeValue = n.nodeValue.replace(k, D[k]); }
+}
+const wd = new Date(C.events[0].date);
+const names = `${C.groom} & ${C.bride}`;
+document.title = `${names} · ${t('Wedding Invitation')}`;
+
+/* text */
+$('cn').innerHTML = `${C.groom}<i>&amp;</i>${C.bride}`;
+$('hn').innerHTML = `${C.groom}<em>&amp;</em>${C.bride}`;
+$('hd').textContent = C.heroDate;
+$('g1').textContent = C.groom; $('g1p').textContent = `${C.groomOrder || t('Son of')}\n${C.groomFather} & ${C.groomMother}`;
+$('b1').textContent = C.bride; $('b1p').textContent = `${C.brideOrder || t('Daughter of')}\n${C.brideFather} & ${C.brideMother}`;
+$('vn').textContent = C.venueName; $('addr').textContent = C.venueAddress;
+$('ga').textContent = C.giftAddress; if (!C.giftAddress) $('gaBox').hidden = true;
+$('end').textContent = names; $('fam').textContent = LANG === 'id' ? `Kami yang berbahagia, ${names} beserta keluarga besar` : `With love, ${names} and our families`;
+
+/* kata-kata, kisah, doa */
+{
+  const q = C.verse || {}, h = C.hadith || {}, st = C.story || {}, d = C.doa || {};
+  if (q.text || h.text) {
+    $('quote').hidden = false;
+    $('qa').textContent = q.arab || '';
+    $('qt').textContent = q.text ? `“${q.text}”` : ''; $('qs').textContent = q.source || '';
+    $('ht').textContent = h.text ? `“${h.text}”` : ''; $('hs').textContent = h.source || '';
+    if (!(q.text && h.text)) $('qr').hidden = true;
+  }
+  if (st.paragraphs && st.paragraphs.length) {
+    $('story').hidden = false; $('sh').textContent = st.title || '';
+    st.paragraphs.forEach(t2 => { const p = document.createElement('p'); p.textContent = t2; $('sb').append(p); });
+  }
+  if (d.text) {
+    $('doa').hidden = false; $('da').textContent = d.arab || '';
+    $('dt').textContent = `“${d.text}”`; $('ds').textContent = d.source || '';
+  }
+}
+
+/* foto latar */
+Object.entries(C.backgrounds || {}).forEach(([id, src]) => {
+  const el = $(id);
+  if (el && src) { el.dataset.bg = '1'; el.style.setProperty('--bg', `url("${src}")`); }
+});
+
+/* guest name from ?to=Name */
+const to = new URLSearchParams(location.search).get('to');
+const idn = LANG === 'id';
+$('gl').textContent = idn ? 'Kepada Yth.' : 'Dear';
+$('gname').textContent = to || (idn ? 'Bapak/Ibu/Saudara/i' : 'Our dear guest');
+$('gp').textContent = idn ? 'di tempat' : 'You are invited';
+if (to) $('name').value = to;
+
+/* media */
+if (C.coverImage) { $('cover').style.backgroundImage = `url(${C.coverImage})`; }
+if (C.heroPoster) { $('hbg').style.background = `url(${C.heroPoster}) center/cover`; }
+if (C.heroVideo) { const v = $('hv'); v.src = C.heroVideo; if (C.heroPoster) v.poster = C.heroPoster; }
+
+/* maps */
+const q = encodeURIComponent(`${C.venueName} ${C.venueAddress}`);
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
+$('addr').href = mapsUrl; $('dir').href = mapsUrl;
+$('map').src = `https://maps.google.com/maps?q=${q}&output=embed`;
+
+/* acara & kalender */
+const fmt = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+C.events.forEach(ev => {
+  const st = new Date(ev.date), en = new Date(st.getTime() + ev.durationHours * 36e5);
+  const a = document.createElement('a'); a.className = 'date-link'; a.target = '_blank'; a.rel = 'noopener';
+  a.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + `&text=${encodeURIComponent(ev.name + ' ' + names)}`
+    + `&dates=${fmt(st)}/${fmt(en)}`
+    + `&location=${encodeURIComponent(C.venueName + ', ' + C.venueAddress)}`
+    + `&details=${encodeURIComponent(`${t('Join us for the wedding of')} ${names}. ${t('We would love to celebrate with you!')}`)}`;
+  [['en', ev.name], ['d', ev.dateLabel], ['t', ev.timeLabel]].forEach(([c, txt], i) => {
+    const sp = document.createElement('span'); sp.className = c; sp.textContent = txt; a.append(sp); if (i) return;
+  });
+  $('events').append(a);
+});
+
+/* countdown */
+function tick() {
+  let s = Math.max(0, Math.floor((wd - Date.now()) / 1000));
+  $('cd').textContent = Math.floor(s / 86400);
+  $('ch').textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, '0');
+  $('cm').textContent = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+  $('cs').textContent = String(s % 60).padStart(2, '0');
+}
+tick(); setInterval(tick, 1000);
+
+/* cover, music */
+const aud = $('aud'), mb = $('music');
+if (C.music) { aud.src = C.music; mb.style.display = 'block'; }
+function setMusic(on) {
+  if (!C.music) return;
+  if (on) aud.play().then(() => mb.classList.add('on')).catch(() => {});
+  else { aud.pause(); mb.classList.remove('on'); }
+}
+mb.onclick = () => setMusic(aud.paused);
+$('openBtn').onclick = () => {
+  $('cover').classList.add('open'); document.body.classList.remove('locked');
+  setMusic(true); $('hv').play().catch(() => {});
+  setTimeout(() => { $('cover').style.display = 'none'; setTimeout(() => setAuto(true), 1500); }, 1100);
+};
+
+/* auto scroll (otomatis, tanpa tombol) */
+let autoOn = false, acc = 0, last = 0, idle = null;
+const AUTO_SPEED = 45;   // piksel per detik; besarkan agar lebih cepat
+const AUTO_RESUME = 5000; // jalan lagi 5 detik setelah tamu berhenti menyentuh layar
+const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+function stepAuto(t) {
+  if (!autoOn) return;
+  if (last) { acc += AUTO_SPEED * (t - last) / 1000; const px = Math.floor(acc); if (px) { window.scrollBy(0, px); acc -= px; } }
+  last = t;
+  if (atBottom()) { setAuto(false); return; }
+  requestAnimationFrame(stepAuto);
+}
+function setAuto(on) {
+  autoOn = on; acc = 0; last = 0;
+  document.documentElement.style.scrollBehavior = on ? 'auto' : '';
+  if (on) requestAnimationFrame(stepAuto);
+}
+function pauseAuto() {
+  if (!$('cover').classList.contains('open')) return;
+  setAuto(false); clearTimeout(idle);
+  idle = setTimeout(function again() {
+    const el = document.activeElement;
+    if (el && /INPUT|TEXTAREA|SELECT/.test(el.tagName)) { idle = setTimeout(again, AUTO_RESUME); return; }
+    if (!atBottom()) setAuto(true);
+  }, AUTO_RESUME);
+}
+['touchstart', 'wheel', 'mousedown', 'keydown'].forEach(ev => window.addEventListener(ev, pauseAuto, { passive: true }));
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* gallery */
+if (C.gallery && C.gallery.length) {
+  $('gallery').hidden = false;
+  C.gallery.forEach(src => { const i = new Image(); i.src = src; i.loading = 'lazy'; i.alt = ''; i.onclick = () => { $('lb').firstElementChild.src = src; $('lb').style.display = 'flex'; }; $('grid').append(i); });
+  $('lb').onclick = () => $('lb').style.display = 'none';
+}
+
+/* accounts */
+(C.accounts || []).forEach(a => {
+  const g = document.createElement('div'); g.className = 'gift';
+  const h = document.createElement('h3'); h.textContent = a.bank;
+  const n = document.createElement('div'); n.className = 'acct'; n.textContent = a.number;
+  const p = document.createElement('p'); p.textContent = `a/n ${a.holder}`;
+  const b = document.createElement('button'); b.className = 'btn'; b.textContent = t('Copy account number');
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(a.number); b.textContent = t('Copied'); }
+    catch { b.textContent = t('Press and hold the number to copy'); }
+    setTimeout(() => b.textContent = t('Copy account number'), 2500);
+  };
+  g.append(h, n, p, b); $('accts').append(g);
+});
+
+/* attendance toggles guest count */
+document.querySelectorAll('[name=attendance]').forEach(r => r.onchange = () => {
+  $('gwrap').style.display = r.value === 'Not Attending' && r.checked ? 'none' : '';
+});
+
+/* wishes */
+function renderWishes(list) {
+  const box = $('wishes');
+  if (!list.length) return;
+  box.textContent = '';
+  list.forEach(w => {
+    const d = document.createElement('div'); d.className = 'wish';
+    const b = document.createElement('b'); b.textContent = w.name;
+    const p = document.createElement('p'); p.textContent = `“${w.message}”`;
+    d.append(b, p); box.append(d);
+  });
+}
+async function loadWishes() {
+  if (!C.scriptUrl) return;
+  try { const r = await fetch(C.scriptUrl); renderWishes(await r.json()); } catch (e) {}
+}
+loadWishes(); setInterval(loadWishes, 20000);
+
+/* mode WhatsApp: tanpa Apps Script, sembunyikan ucapan & ganti tombol */
+const waMode = !C.scriptUrl && !!C.whatsapp;
+if (!C.scriptUrl) $('wishSec').hidden = true;
+if (waMode) $('send').textContent = LANG === 'id' ? 'Kirim lewat WhatsApp' : 'Send via WhatsApp';
+
+/* submit */
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const msg = $('msg'), btn = $('send');
+  if (waMode) {
+    const f = new FormData($('form')), hadir = f.get('attendance') === 'Attending', id = LANG === 'id';
+    const text = id
+      ? `Halo, saya ${f.get('name')}.\nKonfirmasi kehadiran: ${hadir ? 'Hadir' : 'Tidak hadir'}` + (hadir ? `\nJumlah tamu: ${f.get('guests')}` : '') + (f.get('message').trim() ? `\nUcapan: ${f.get('message')}` : '') + `\n\nPernikahan ${names}`
+      : `Hi, I'm ${f.get('name')}.\nRSVP: ${hadir ? 'Attending' : 'Not attending'}` + (hadir ? `\nGuests: ${f.get('guests')}` : '') + (f.get('message').trim() ? `\nMessage: ${f.get('message')}` : '') + `\n\nWedding of ${names}`;
+    window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`, '_blank');
+    msg.textContent = id ? 'WhatsApp terbuka. Tekan kirim di sana untuk menyelesaikan RSVP.' : 'WhatsApp opened. Press send there to finish your RSVP.';
+    return;
+  }
+  if (!C.scriptUrl) { msg.textContent = t('RSVP is not connected yet. Add the Apps Script URL in index.html.'); return; }
+  btn.disabled = true; msg.textContent = t('Sending…');
+  const f = new FormData($('form'));
+  if (f.get('attendance') === 'Not Attending') f.set('guests', '0');
+  try {
+    await fetch(C.scriptUrl, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(f) });
+    msg.textContent = t('Thank you! Your RSVP has been received.');
+    const mine = { name: f.get('name'), message: f.get('message') };
+    $('form').reset();
+    if (mine.message.trim()) {
+      const cur = [...$('wishes').querySelectorAll('.wish')].map(x => ({ name: x.querySelector('b').textContent, message: x.querySelector('p').textContent.slice(1, -1) }));
+      renderWishes([mine, ...cur]);
+    }
+    setTimeout(loadWishes, 4000);
+  } catch (err) { msg.textContent = t('Could not send. Check your connection and try again.'); }
+  btn.disabled = false;
+};
+</script>
+</body>
+</html>
